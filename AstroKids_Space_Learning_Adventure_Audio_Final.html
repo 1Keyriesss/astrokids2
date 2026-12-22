@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11133d">
+  <title>AstroKids – Space Learning Adventure | Ahmad Bakeri</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--navy:#101333;--panel:#1b2050;--panel2:#252b63;--cyan:#63e5ef;--yellow:#ffd66b;--pink:#ff8fba;--text:#f7f8ff;--muted:#b9c1e9;--line:#ffffff20}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 75% 10%,#25265c 0,#111536 42%,#0a0d27 100%);color:var(--text);font-family:'Nunito',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}.stars{position:fixed;inset:0;pointer-events:none;opacity:.42;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#fff,transparent),radial-gradient(2px 2px at 160px 130px,#b9eaff,transparent),radial-gradient(1px 1px at 220px 40px,#fff,transparent);background-size:260px 180px;animation:starDrift 35s linear infinite;z-index:-1}@keyframes starDrift{to{background-position:260px 180px}}button{font:inherit;cursor:pointer;border:0;color:inherit}.topbar{height:68px;position:fixed;z-index:20;top:0;left:0;right:0;background:#101333eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px 0 28px}.brand{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;font-weight:900;letter-spacing:1.4px}.brand-icon{font-size:28px}.brand-accent{color:var(--cyan)}.top-actions{display:flex;gap:10px;align-items:center}.xp-pill{border:1px solid #ffd66b55;background:#ffd66b18;color:#ffe29a;padding:8px 13px;border-radius:30px;font-size:13px}.icon-btn,.menu-toggle{background:#ffffff12;border:1px solid var(--line);width:38px;height:38px;border-radius:12px;font-size:18px}.menu-toggle{display:none}.sidebar{position:fixed;top:68px;bottom:0;left:0;width:240px;padding:22px 14px;background:#101333bF;border-right:1px solid var(--line);z-index:15;display:flex;flex-direction:column;gap:7px;backdrop-filter:blur(15px)}.side-label{font-size:10px;letter-spacing:1.7px;color:#818bbd;font-weight:900;margin:9px 12px 4px}.nav-item{background:transparent;color:#bfc7ec;text-align:left;padding:11px 13px;border-radius:12px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:13px;transition:.2s}.nav-item:hover,.nav-item.active{background:linear-gradient(100deg,#5865ce55,#3a9cae30);color:white;box-shadow:inset 3px 0 var(--cyan)}.sidebar-bottom{margin-top:auto;border:1px solid var(--line);border-radius:17px;padding:14px;text-align:center;background:#ffffff08;display:grid;gap:3px;font-size:12px}.mini-astronaut{font-size:30px}.sidebar-bottom small{color:var(--muted)}.main{margin-left:240px;padding:94px 34px 40px;max-width:1600px}.page{display:none;animation:pageIn .45s ease both}.page.active{display:block}@keyframes pageIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}.hero{min-height:390px;border:1px solid #ffffff20;border-radius:28px;overflow:hidden;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:38px 5%;background:linear-gradient(110deg,#252b68 0%,#25215a 48%,#111b4b 100%);box-shadow:0 20px 60px #0003}.hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-120px;top:-190px;background:#7e7cfb20;filter:blur(2px)}.hero-copy{position:relative;z-index:2}.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:1.7px}.hero h1{font-size:clamp(34px,4.4vw,58px);line-height:1.04;margin:15px 0;font-weight:900;letter-spacing:-1px}.hero h1 span{color:var(--yellow)}.hero-copy p,.page-heading p{color:var(--muted);max-width:560px;line-height:1.7}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:23px}.primary-btn,.secondary-btn{padding:12px 19px;border-radius:13px;font-weight:900;transition:.2s}.primary-btn{background:linear-gradient(100deg,#62dce9,#8a9cff);color:#101638;box-shadow:0 8px 24px #59d9e933}.primary-btn:hover{transform:translateY(-3px);filter:brightness(1.08)}.secondary-btn{background:#ffffff12;border:1px solid var(--line);color:white}.secondary-btn:hover{background:#ffffff22}.hero-note{margin-top:22px;color:#b7c2ed;font-size:12px}.hero-art{height:310px;position:relative;display:grid;place-items:center}.orbit{position:absolute;border:1px solid #b3c4ff38;border-radius:50%;transform:rotate(-20deg)}.orbit-a{width:290px;height:180px}.orbit-b{width:390px;height:255px}.sun-ball{width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6ae,#ffbd43 50%,#ff743d);box-shadow:0 0 35px #ffba4d,0 0 90px #ff9b3555;animation:pulse 4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 55px #ffba4d,0 0 120px #ff9b3580}}.planet-ball{position:absolute;border-radius:50%;box-shadow:inset -9px -7px 12px #0006,0 0 15px #ffffff25}.p-earth{width:28px;height:28px;background:radial-gradient(circle at 30% 30%,#8df4ff,#2688cf 60%,#12416f);top:65px;right:75px}.p-saturn{width:44px;height:44px;background:linear-gradient(140deg,#ffe4a0,#a96b42);bottom:42px;left:45px}.p-saturn:after{content:"";position:absolute;width:68px;height:18px;border:4px solid #e6c17b;border-left-color:#e6c17b;border-right-color:#e6c17b;border-radius:50%;transform:rotate(-25deg);left:-14px;top:12px}.astronaut{font-size:85px;position:absolute;right:12%;bottom:6px;filter:drop-shadow(0 12px 14px #0007);animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-12px) rotate(4deg)}}.speech{position:absolute;right:0;top:15px;background:white;color:#222957;padding:10px 14px;border-radius:15px 15px 3px 15px;font-weight:900;font-size:12px;box-shadow:0 6px 20px #0003}.speech small{font-weight:700;color:#667}.float-star{position:absolute;color:var(--yellow);animation:twinkle 2s infinite}.s1{top:15%;left:15%;font-size:24px}.s2{right:10%;bottom:40%;font-size:28px;animation-delay:.7s}.s3{left:22%;bottom:12%;font-size:17px;animation-delay:1.2s}@keyframes twinkle{50%{opacity:.25;transform:scale(.7) rotate(40deg)}}.welcome-row{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:30px 2px 18px}.welcome-row h2{font-size:24px;margin:5px 0}.welcome-row p{margin:0;color:var(--muted);font-size:13px}.progress-card{width:min(330px,42%);background:#ffffff0b;border:1px solid var(--line);border-radius:16px;padding:14px 16px}.progress-head{display:flex;justify-content:space-between;font-size:12px}.progress-head span{color:var(--cyan);font-weight:900}.progress-track{height:8px;background:#ffffff18;border-radius:20px;margin:10px 0;overflow:hidden}.progress-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--cyan),#a49cff);border-radius:20px;transition:width .5s}.progress-card small{color:var(--muted);font-size:10px}.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.menu-card{min-height:155px;text-align:left;border:1px solid var(--line);border-radius:18px;padding:17px;background:#ffffff0b;display:flex;flex-direction:column;align-items:flex-start;transition:.25s;position:relative;overflow:hidden}.menu-card:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-40px;top:-40px;background:#ffffff0b}.menu-card:hover{transform:translateY(-5px);background:#ffffff15;border-color:#ffffff40}.menu-card>span{font-size:27px;margin-bottom:9px}.menu-card b{font-size:14px}.menu-card small{font-size:11px;color:var(--muted);margin-top:3px}.menu-card i{font-style:normal;color:var(--cyan);font-size:11px;font-weight:900;margin-top:auto;padding-top:10px}.c1{border-top:3px solid #65d8ed}.c2{border-top:3px solid #ffcf69}.c3{border-top:3px solid #83b8ff}.c4{border-top:3px solid #c2a1ff}.c5{border-top:3px solid #ff9fbe}.c6{border-top:3px solid #8de1b7}.c7{border-top:3px solid #ffb58a}.c8{border-top:3px solid #a8b6ff}.bottom-banner{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 18px;border:1px solid #ffd66b38;background:#ffd66b0d;border-radius:15px}.bottom-banner>span{font-size:27px}.bottom-banner div{display:grid}.bottom-banner b{font-size:13px;color:#ffe4a0}.bottom-banner small{color:var(--muted);font-size:11px}.page-heading{margin:8px 0 24px}.page-heading h1{font-size:clamp(28px,3vw,40px);margin:7px 0}.page-heading p{margin:0}.content-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}.illustration-card,.lesson-card,.question-card,.sim-panel,.game-box,.quiz-shell{border:1px solid var(--line);background:#ffffff0b;border-radius:20px;padding:22px}.lesson-card h2,.lesson-card h3{margin:5px 0 12px}.lesson-card p,.question-card p{color:#c6ccef;line-height:1.75;font-size:14px}.wide{margin-top:18px}.tag{display:inline-block;border-radius:20px;background:#63e5ef19;color:var(--cyan);padding:5px 10px;font-size:10px;font-weight:900;letter-spacing:1px}.fact-box{margin-top:17px;padding:15px 18px;border:1px solid #ffd66b38;background:#ffd66b0c;border-radius:15px;color:#e9e8ff;line-height:1.6;font-size:13px}.object-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}.object-chips span{padding:10px 14px;border-radius:30px;background:#ffffff12;border:1px solid var(--line);font-size:13px;font-weight:800}.question-card{margin-top:18px;background:#68dbe90c}.question-card p{margin:7px 0}.reveal-btn{padding:8px 12px;border-radius:9px;background:#ffffff18;font-size:12px;font-weight:800}.hidden{display:none!important}.answer{color:#a9f4d3!important}.page-actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}.solar-mini{min-height:300px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle,#282d6d,#111633)}.mini-sun{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a3,#ff9b35);box-shadow:0 0 35px #ffb343}.mini-orbit{position:absolute;border:1px solid #b9c6ff55;border-radius:50%;width:90px;height:90px}.mini-orbit i{display:block;width:9px;height:9px;border-radius:50%;background:#a9eaff;position:absolute;top:50%;right:-5px}.o2{width:130px;height:130px}.o3{width:170px;height:170px}.o4{width:210px;height:210px}.o5{width:250px;height:250px}.o6{width:290px;height:290px}.o7{width:330px;height:330px}.o8{width:370px;height:370px}.art-caption{position:absolute;bottom:15px;font-size:11px;color:var(--muted)}.benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.benefit-grid div{padding:17px;border-radius:15px;background:#ffffff0b;display:grid;gap:6px;font-size:25px}.benefit-grid b{font-size:13px}.benefit-grid small{font-size:11px;color:var(--muted);line-height:1.5}.sun-showcase{min-height:310px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 50% 45%,#553b73,#1c1c4c 65%,#121638);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}.sun-glow{width:210px;height:210px;display:grid;place-items:center;border-radius:50%;background:#ffb84c20;box-shadow:0 0 65px #ff9c4d30}.sun-real{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff7b0,#ffc13f 48%,#f16b35 85%);box-shadow:0 0 40px #ffad48,0 0 100px #ff9e4255;animation:pulse 4s infinite}.sun-label{font-weight:900;letter-spacing:3px;margin-top:14px}.sun-showcase small{color:var(--muted)}.pretty-list{padding-left:0;list-style:none;display:grid;gap:11px;color:#cbd2f1;font-size:13px}.pretty-list li{padding:10px 12px;border-radius:11px;background:#ffffff09}.planet-layout{display:grid;grid-template-columns:260px 1fr;gap:18px}.planet-picker{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:start}.planet-choice{padding:12px 9px;border-radius:13px;background:#ffffff0b;border:1px solid var(--line);display:flex;align-items:center;gap:9px;text-align:left;font-size:12px;font-weight:900}.planet-choice.active,.planet-choice:hover{background:#5c67c844;border-color:#7cdbeb}.planet-dot{width:28px;height:28px;border-radius:50%;flex:none;box-shadow:inset -5px -4px 8px #0006}.planet-detail{min-height:290px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(120deg,#272a65,#171b43);padding:25px;position:relative;overflow:hidden}.planet-detail h2{font-size:29px;margin:10px 0 4px}.planet-detail p{color:#c8d0f0;line-height:1.7;max-width:580px}.planet-large{width:125px;height:125px;float:right;margin:12px 6% 15px 25px;border-radius:50%;box-shadow:inset -18px -12px 22px #0006,0 0 35px #ffffff1a;animation:float 5s ease-in-out infinite}.planet-large:after{content:"";display:block}.planet-large.saturn:after{width:175px;height:48px;border:8px solid #d8b47b;border-radius:50%;transform:rotate(-22deg);position:relative;top:35px;left:-25px}.planet-large.mercury,.planet-dot.mercury{background:radial-gradient(circle at 30% 25%,#ddd,#6b6d7c 75%)}.planet-large.venus,.planet-dot.venus{background:radial-gradient(circle at 30% 25%,#fff0bd,#bd7741 75%)}.planet-large.earth,.planet-dot.earth{background:radial-gradient(circle at 30% 25%,#b6f8ff,#2676cf 45%,#277d58 70%,#123b70)}.planet-large.mars,.planet-dot.mars{background:radial-gradient(circle at 30% 25%,#ffc18c,#bd4d32 70%)}.planet-large.jupiter,.planet-dot.jupiter{background:repeating-linear-gradient(0deg,#d4a77b 0 9px,#f1d1a2 9px 16px,#a86c51 16px 21px)}.planet-large.saturn,.planet-dot.saturn{background:radial-gradient(circle at 30% 25%,#f7e0a4,#b38a5c 75%)}.planet-large.uranus,.planet-dot.uranus{background:radial-gradient(circle at 30% 25%,#d5ffff,#65b9c9 75%)}.planet-large.neptune,.planet-dot.neptune{background:radial-gradient(circle at 30% 25%,#9cbaff,#2445a7 75%)}.object-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.object-card{border:1px solid var(--line);border-radius:17px;padding:18px;background:#ffffff0b;min-height:170px}.object-card .obj-emoji{font-size:34px}.object-card h3{margin:7px 0}.object-card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}.compact{align-items:center}.moon-art{font-size:100px;text-align:center;background:radial-gradient(circle,#454c85,#171a42);border-radius:16px;padding:25px}.moon-art span{font-size:20px}.sim-panel{padding:18px}.sim-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.sim-toolbar>div:first-child{display:grid}.sim-toolbar small{color:var(--muted);font-size:10px}.sim-controls{display:flex;gap:7px;flex-wrap:wrap}.control-btn{background:#ffffff14;border:1px solid var(--line);padding:8px 11px;border-radius:10px;font-size:11px;font-weight:900}.control-btn:hover{background:#ffffff28}.solar-system{height:490px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse,#1e2354,#10142f 75%);border-radius:16px;margin-top:14px}.sim-sun{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7a6,#ffb32d 55%,#ed6336);box-shadow:0 0 20px #ffc04c,0 0 65px #ff9c3c88;z-index:2}.orbit-ring{position:absolute;border:1px solid #aeb9ee55;border-radius:50%;animation:orbitSpin 18s linear infinite}.orbit-ring button{position:absolute;width:13px;height:13px;border:0;border-radius:50%;top:50%;right:-7px;box-shadow:0 0 10px #ffffff44;cursor:pointer}.orbit-ring button:hover{outline:3px solid #fff8;transform:scale(1.5)}@keyframes orbitSpin{to{transform:rotate(360deg)}}.r1{width:100px;height:100px;animation-duration:7s}.r2{width:145px;height:145px;animation-duration:10s}.r3{width:190px;height:190px;animation-duration:13s}.r4{width:235px;height:235px;animation-duration:17s}.r5{width:300px;height:300px;animation-duration:25s}.r6{width:365px;height:365px;animation-duration:31s}.r7{width:420px;height:420px;animation-duration:38s}.r8{width:475px;height:475px;animation-duration:45s}.mercury{background:#aaa}.venus{background:#d5a36a}.earth{background:#368bdb}.mars{background:#c65b40}.jupiter{background:#d6a578;width:19px!important;height:19px!important}.saturn{background:#e7c58b;width:17px!important;height:17px!important}.uranus{background:#7dd5dd}.neptune{background:#4266d8}.sim-info{padding:12px;margin-top:12px;border-radius:12px;background:#63e5ef10;color:#d9faff;font-size:13px;min-height:44px}.game-tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.tab-btn{padding:10px 14px;border-radius:12px;background:#ffffff0e;border:1px solid var(--line);font-size:12px;font-weight:900}.tab-btn.active{background:#6876d955;border-color:#8bdbed}.game-box{min-height:300px}.game-question{text-align:center}.game-question h2{margin:7px}.guess-planet{font-size:90px;margin:10px}.answer-options{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}.answer-options button,.order-item{padding:11px 17px;border-radius:12px;background:#ffffff12;border:1px solid var(--line);font-weight:900}.answer-options button:hover,.order-item:hover{background:#5e6bce66}.feedback{font-weight:900;min-height:26px;color:#a6f3d1}.order-list{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0}.order-item{cursor:grab}.order-item.selected{border-color:var(--yellow);background:#ffd66b20}.game-action{margin-top:10px}.tf-statement{font-size:20px;font-weight:900;text-align:center;margin:25px auto;max-width:600px}.quiz-shell{max-width:800px;margin:auto}.quiz-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.quiz-progress{height:8px;border-radius:20px;background:#ffffff18;margin:12px 0 22px;overflow:hidden}.quiz-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),#a49cff);transition:.3s}.quiz-shell h2{font-size:21px;line-height:1.4}.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.quiz-option{padding:14px;text-align:left;border-radius:13px;background:#ffffff0c;border:1px solid var(--line);font-weight:800}.quiz-option:hover{background:#ffffff18}.quiz-option.selected{border-color:var(--cyan);background:#63e5ef20}.quiz-option.correct{border-color:#67e5a8;background:#67e5a820}.quiz-option.wrong{border-color:#ff8fba;background:#ff8fba20}.quiz-feedback{padding:11px;border-radius:11px;background:#ffffff0b;color:#c9d3f2;font-size:13px;min-height:42px}.quiz-result{text-align:center;padding:18px}.score-circle{width:130px;height:130px;border:8px solid #65dce8;border-radius:50%;display:grid;place-items:center;margin:18px auto;font-size:32px;font-weight:900;box-shadow:0 0 35px #65dce844}.review-list{text-align:left;display:grid;gap:9px;margin-top:20px}.review-item{padding:12px;border-radius:12px;background:#ffffff0b;font-size:12px}.help-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.help-icon{font-size:30px}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);padding:12px 18px;border-radius:14px;background:#eafcff;color:#141b43;font-weight:900;font-size:13px;box-shadow:0 10px 35px #0005;opacity:0;pointer-events:none;transition:.25s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:1100px){.menu-grid{grid-template-columns:repeat(2,1fr)}.main{padding-left:24px;padding-right:24px}.hero{min-height:350px}.planet-layout{grid-template-columns:220px 1fr}}@media(max-width:760px){.topbar{padding:0 14px}.menu-toggle{display:block}.sidebar{transform:translateX(-105%);transition:.25s;width:260px;box-shadow:15px 0 35px #0005}.sidebar.open{transform:translateX(0)}.main{margin-left:0;padding:88px 14px 30px}.hero{grid-template-columns:1fr;padding:28px 22px}.hero-art{height:245px;order:-1}.hero h1{font-size:38px}.welcome-row{align-items:flex-start;flex-direction:column}.progress-card{width:100%}.menu-grid{gap:10px}.menu-card{min-height:145px;padding:13px}.content-two,.planet-layout{grid-template-columns:1fr}.planet-picker{grid-template-columns:repeat(4,1fr)}.planet-choice{flex-direction:column;text-align:center;padding:8px 3px;gap:5px;font-size:10px}.planet-detail{min-height:280px}.planet-large{width:90px;height:90px}.object-grid{grid-template-columns:repeat(2,1fr)}.benefit-grid{grid-template-columns:1fr}.solar-system{height:390px}.r8{width:360px;height:360px}.r7{width:320px;height:320px}.r6{width:280px;height:280px}.r5{width:240px;height:240px}.r4{width:200px;height:200px}.r3{width:160px;height:160px}.r2{width:120px;height:120px}.r1{width:80px;height:80px}.help-grid{grid-template-columns:1fr 1fr}.quiz-options{grid-template-columns:1fr}.page-actions{flex-wrap:wrap}.page-actions button{flex:1}.sim-toolbar{align-items:flex-start}.sim-controls{width:100%}}@media(max-width:420px){.menu-grid{grid-template-columns:1fr 1fr}.menu-card b{font-size:12px}.menu-card small{font-size:10px}.hero-art{transform:scale(.9);margin:-10px}.hero h1{font-size:33px}.object-grid,.help-grid{grid-template-columns:1fr}.planet-picker{grid-template-columns:repeat(4,1fr)}.solar-system{height:340px}.r8{width:310px;height:310px}.r7{width:275px;height:275px}.r6{width:240px;height:240px}.r5{width:205px;height:205px}.r4{width:170px;height:170px}.r3{width:135px;height:135px}.r2{width:100px;height:100px}.r1{width:65px;height:65px}.orbit-ring button{width:10px;height:10px}.sim-sun{width:40px;height:40px}}
+/* ASTROKIDS SIGNATURE MOTION LAYER */
+:root{--aqua:#69eff0;--violet:#9b8cff;--coral:#ff9dbb}
+.page.active{animation:astroEnter .62s cubic-bezier(.2,.75,.25,1) both}
+@keyframes astroEnter{0%{opacity:0;transform:translateY(22px) scale(.975);filter:blur(4px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.hero{isolation:isolate}
+.hero:before{content:"";position:absolute;inset:-50%;z-index:-1;background:conic-gradient(from 0deg,transparent,#6debf01b,transparent,#a18cff20,transparent);animation:nebulaSpin 32s linear infinite}
+@keyframes nebulaSpin{to{transform:rotate(360deg)}}
+.hero-art:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#7b7cff20;filter:blur(35px);animation:nebulaPulse 5s ease-in-out infinite}
+@keyframes nebulaPulse{50%{transform:scale(1.3);opacity:.55}}
+.astronaut{animation:astroFloat 4.2s ease-in-out infinite,astroWave 7s ease-in-out infinite;transform-origin:55% 70%}
+@keyframes astroFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(4deg)}}
+@keyframes astroWave{0%,78%,100%{filter:drop-shadow(0 12px 14px #0007)}84%{filter:drop-shadow(0 0 18px #75f4f5)}}
+.speech{animation:speechBob 3.6s ease-in-out infinite}
+@keyframes speechBob{50%{transform:translateY(-6px) rotate(1deg)}}
+.float-star{animation:starSparkle 2.4s ease-in-out infinite}
+@keyframes starSparkle{0%,100%{opacity:.95;transform:scale(1) rotate(0)}50%{opacity:.28;transform:scale(.62) rotate(35deg)}}
+.menu-card{transform:translateZ(0);transition:transform .28s cubic-bezier(.2,.8,.2,1),background .28s,border-color .28s,box-shadow .28s}
+.menu-card:hover{box-shadow:0 14px 30px #0003,0 0 0 1px #74eaf044}
+.menu-card>span{display:inline-block;animation:iconIdle 3.5s ease-in-out infinite}
+.menu-card:nth-child(2n)>span{animation-delay:.7s}
+@keyframes iconIdle{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(5deg)}}
+.primary-btn,.secondary-btn,.control-btn,.tab-btn,.nav-item{transition:transform .2s,filter .2s,background .2s,box-shadow .2s}
+button:active{transform:scale(.96)}
+.lesson-card,.object-card,.question-card,.progress-card{transition:transform .25s,border-color .25s,background .25s}
+.lesson-card:hover,.object-card:hover{border-color:#70e7ef66;background:#ffffff10}
+.planet-large{animation:planetDrift 5s ease-in-out infinite,planetGlow 4s ease-in-out infinite}
+@keyframes planetDrift{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+@keyframes planetGlow{50%{filter:drop-shadow(0 0 13px #79e9ff55)}}
+.sun-real{animation:sunBreath 4s ease-in-out infinite}
+@keyframes sunBreath{50%{transform:scale(1.055);filter:brightness(1.12)}}
+.object-card .obj-emoji{display:inline-block;animation:objectBob 3s ease-in-out infinite}
+.object-card:nth-child(even) .obj-emoji{animation-delay:1s}
+@keyframes objectBob{50%{transform:translateY(-7px) rotate(6deg)}}
+.toast.show{animation:toastPop .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes toastPop{from{opacity:0;transform:translate(-50%,25px) scale(.9)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.sim-sun{animation:sunBreath 3s ease-in-out infinite}
+.orbit-ring button{transition:transform .2s,box-shadow .2s}
+.orbit-ring button:hover{box-shadow:0 0 0 5px #ffffff20,0 0 18px #fff}
+.quiz-option{transition:background .2s,border-color .2s,transform .2s}
+.quiz-option:hover{transform:translateY(-2px)}
+.quiz-option.correct{animation:correctPop .45s ease}
+@keyframes correctPop{50%{transform:scale(1.025);box-shadow:0 0 20px #67e5a844}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+.mascot-name{position:absolute;right:12%;bottom:-3px;transform:translateY(100%);font-size:10px;font-weight:900;letter-spacing:2px;color:#b9faff;text-shadow:0 0 12px #55eaf0}
+.mascot-name span{font-weight:700;letter-spacing:0;color:#b8c3eb}
+.page.page-leave{display:block;animation:astroExit .18s ease forwards}
+@keyframes astroExit{to{opacity:0;transform:translateX(-14px) scale(.99);filter:blur(3px)}}
+  
+/* Planet gallery: kartu visual, detail muncul setelah dipilih */
+.planet-gallery-intro{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:14px 17px;border:1px solid #69eff044;background:linear-gradient(100deg,#63e5ef12,#9b8cff12);border-radius:15px}.planet-gallery-intro>span{font-size:23px}.planet-gallery-intro small{width:100%;padding-left:34px;color:var(--muted);font-size:12px}
+.planet-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.planet-choice{min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:18px 10px;border:1px solid #ffffff24;border-radius:20px;background:linear-gradient(145deg,#ffffff12,#ffffff05);color:#fff;font-weight:900;font-size:15px;transition:transform .28s,border-color .28s,background .28s,box-shadow .28s;position:relative;overflow:hidden}
+.planet-choice:before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:#7c8cff12;filter:blur(18px);top:-65px;right:-45px}
+.planet-choice:hover,.planet-choice:focus-visible{transform:translateY(-6px) scale(1.025);border-color:var(--cyan);background:#ffffff16;box-shadow:0 12px 30px #0003,0 0 22px #63e5ef20;outline:none}
+.planet-choice .planet-dot{display:block;width:72px;height:72px;border-radius:50%;box-shadow:inset -12px -9px 15px #0006,0 0 24px #ffffff22;position:relative;z-index:1;animation:planetCardFloat 4s ease-in-out infinite}
+.planet-choice:nth-child(even) .planet-dot{animation-delay:-1.8s}.planet-choice .planet-dot.saturn:after{content:"";position:absolute;width:104px;height:28px;border:5px solid #d8b47b;border-radius:50%;left:-16px;top:21px;transform:rotate(-22deg)}
+.planet-choice .planet-name{position:relative;z-index:1}.planet-choice .planet-order{font-size:10px;color:#aebce9;letter-spacing:1.2px;font-weight:800}
+@keyframes planetCardFloat{50%{transform:translateY(-7px) rotate(4deg)}}
+.planet-detail{margin-top:20px;padding:25px;border:1px solid #69eff066;border-radius:22px;background:linear-gradient(125deg,#252d68eF,#171d48f5);box-shadow:0 20px 50px #0004;min-height:250px;position:relative;overflow:hidden}
+.planet-detail-hidden{display:none}.planet-detail.reveal-planet{display:block;animation:planetReveal .65s cubic-bezier(.16,1,.3,1) both}
+@keyframes planetReveal{0%{opacity:0;transform:translateY(30px) scale(.94);filter:blur(8px)}65%{opacity:1;transform:translateY(-3px) scale(1.01);filter:blur(0)}100%{opacity:1;transform:none}}
+.planet-detail .planet-large{width:145px;height:145px}.planet-detail .planet-close{position:absolute;right:17px;top:16px;border:1px solid #ffffff35;background:#ffffff13;border-radius:11px;padding:8px 12px;font-weight:800}.planet-detail .planet-detail-copy{max-width:720px;padding-right:150px}.planet-detail .planet-fact{margin-top:14px}
+@media(max-width:900px){.planet-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.planet-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.planet-choice{min-height:135px}.planet-choice .planet-dot{width:60px;height:60px}.planet-detail{padding:20px}.planet-detail .planet-large{width:90px;height:90px}.planet-detail .planet-detail-copy{padding-right:0}.planet-detail .planet-large{float:none;margin:18px auto;display:block}}
+
+
+/* ASTROKIDS PLANET EXPLORER — dedicated single-planet view */
+#planetGalleryView[hidden]{display:none!important}
+.planet-gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.planet-choice{min-height:205px;gap:15px;background:linear-gradient(145deg,#19224fdd,#111936ee);border:1px solid #91a8ff35;box-shadow:inset 0 1px #ffffff0c,0 12px 28px #05091f55}
+.planet-choice .planet-name{font-size:16px;letter-spacing:.2px}
+.planet-choice .planet-art{width:112px;height:112px;border-radius:50%;display:block;position:relative;isolation:isolate;box-shadow:inset -17px -13px 22px #02061788, inset 7px 5px 14px #ffffff38,0 0 32px #8bc9ff24,0 12px 22px #0005;overflow:visible;animation:planetCardFloat 5s ease-in-out infinite}
+.planet-choice:nth-child(even) .planet-art{animation-delay:-2.5s}
+.planet-art:before,.planet-large:before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:soft-light;opacity:.5;background:repeating-radial-gradient(ellipse at 35% 40%,#ffffff20 0 1px,transparent 2px 8px)}
+.planet-art:after,.planet-large:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(110deg,#ffffff40,transparent 35%,#0002 78%,#0008)}
+.planet-art.mercury,.planet-large.mercury{background:radial-gradient(circle at 30% 25%,#e4e1dc 0 5%,#a9a6a3 32%,#66656c 72%,#343847 100%),radial-gradient(circle at 60% 70%,#fff 0 3px,transparent 4px)}
+.planet-art.venus,.planet-large.venus{background:repeating-linear-gradient(155deg,transparent 0 12px,#f5d49a55 14px 18px,transparent 21px 29px),radial-gradient(circle at 32% 25%,#fff0c2,#e8a85e 42%,#a95331 100%)}
+.planet-art.earth,.planet-large.earth{background:radial-gradient(ellipse at 28% 30%,#d8fbff 0 5%,transparent 18%),radial-gradient(ellipse at 58% 65%,#3ca66c 0 12%,transparent 13%),radial-gradient(ellipse at 34% 62%,#58b66d 0 17%,transparent 18%),radial-gradient(circle at 30% 25%,#a5f2ff,#277fce 48%,#103b83 100%)}
+.planet-art.mars,.planet-large.mars{background:radial-gradient(ellipse at 30% 25%,#ffd2a0,#d96b42 42%,#853323 100%),repeating-linear-gradient(25deg,transparent 0 18px,#632a2540 19px 22px)}
+.planet-art.jupiter,.planet-large.jupiter{background:repeating-linear-gradient(0deg,#b9784d 0 8px,#e6c49b 9px 17px,#a85f43 18px 23px,#f0d8ae 24px 31px);}
+.planet-art.jupiter:before,.planet-large.jupiter:before{background:radial-gradient(ellipse at 66% 61%,#9d392c 0 8%,#e5a47e 9% 12%,transparent 13%),linear-gradient(90deg,transparent,#fff2 48%,transparent)}
+.planet-art.saturn,.planet-large.saturn{background:repeating-linear-gradient(0deg,#c69b62 0 7px,#ead5a4 8px 14px,#a87549 15px 20px);}
+.planet-art.saturn{overflow:visible}
+.planet-art.saturn:after,.planet-large.saturn:after{inset:35% -42%;border:12px solid #d9bd8d;border-left-color:#f0dcb2;border-right-color:#8f704f;transform:rotate(-24deg);border-radius:50%;z-index:-1;background:transparent;box-shadow:0 2px 5px #0006}
+.planet-art.uranus,.planet-large.uranus{background:radial-gradient(circle at 30% 24%,#efffff,#a2e8eb 43%,#4b9eae 100%)}
+.planet-art.neptune,.planet-large.neptune{background:repeating-linear-gradient(170deg,transparent 0 20px,#b5d9ff30 21px 23px),radial-gradient(circle at 30% 25%,#a9d7ff,#3769cf 48%,#142d78 100%)}
+.planet-detail{margin-top:0;padding:0;border:1px solid #8aaaff55;background:linear-gradient(135deg,#172451f5,#101832f5);min-height:480px;border-radius:26px;overflow:hidden}
+.planet-detail-hidden{display:none!important}.planet-detail.reveal-planet{display:block;animation:planetReveal .65s cubic-bezier(.16,1,.3,1) both}
+.planet-detail-top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:20px 24px;border-bottom:1px solid #ffffff18;background:#ffffff08}
+.planet-back{background:#ffffff13;border:1px solid #ffffff30;border-radius:12px;padding:10px 14px;font-weight:900}
+.planet-detail-layout{display:grid;grid-template-columns:minmax(280px,.9fr) 1.1fr;gap:30px;align-items:center;padding:32px}
+.planet-visual-stage{min-height:360px;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse at center,#283d78 0,#17234c 45%,#0b1430 100%);border:1px solid #ffffff18}
+.planet-visual-stage:before,.planet-visual-stage:after{content:"✦   ·     ✧       ·   ✦";position:absolute;color:#dceaff8a;letter-spacing:24px;font-size:15px;top:18%;left:8%;white-space:nowrap}
+.planet-visual-stage:after{top:auto;left:auto;right:5%;bottom:22%;font-size:12px}
+.planet-large{width:220px;height:220px;border-radius:50%;position:relative;z-index:2;box-shadow:inset -28px -22px 35px #02061788,inset 10px 8px 22px #ffffff45,0 0 55px #8ccaff38,0 24px 38px #0008;animation:planetDrift 5s ease-in-out infinite}
+.planet-orbit-decoration{position:absolute;width:310px;height:110px;border:1px solid #d2e5ff42;border-radius:50%;transform:rotate(-24deg);z-index:1}
+.planet-stage-caption{position:absolute;bottom:17px;letter-spacing:4px;font-size:10px;color:#9eb5e7;font-weight:900}
+.planet-detail-copy{max-width:720px}.planet-detail-copy h2{font-size:clamp(34px,4vw,52px);margin:8px 0 10px}.planet-detail-copy p{line-height:1.8;color:#d2daf5}.planet-position{color:#79e7ef!important;font-weight:900}
+.planet-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.planet-info-grid div{padding:14px;border:1px solid #ffffff20;border-radius:14px;background:#ffffff0a;display:grid;gap:6px}.planet-info-grid small{font-size:9px;letter-spacing:1px;color:#aab8e4}.planet-info-grid b{font-size:15px}
+.planet-detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.planet-detail-actions button:disabled{opacity:.35;cursor:not-allowed}
+.planet-view-leave{animation:planetViewOut .18s ease both}.planet-view-enter{animation:planetViewIn .45s ease both}@keyframes planetViewOut{to{opacity:0;transform:translateY(-10px)}}@keyframes planetViewIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.planet-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}.planet-detail-layout{grid-template-columns:1fr}.planet-visual-stage{min-height:300px}}
+@media(max-width:650px){.planet-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.planet-choice{min-height:160px}.planet-choice .planet-art{width:84px;height:84px}.planet-detail-top{align-items:flex-start;flex-direction:column}.planet-detail-layout{padding:16px;gap:18px}.planet-visual-stage{min-height:250px}.planet-large{width:160px;height:160px}.planet-info-grid{grid-template-columns:1fr 1fr}.planet-detail-actions button{flex:1}}
+@media(prefers-reduced-motion:reduce){.planet-choice .planet-art,.planet-large{animation:none!important}}
+
+</style>
+</head>
+<body>
+<style id="astrokids-opening-style">
+#astroOpening{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#263b83 0%,#11183f 48%,#070b22 100%);transition:opacity .9s ease,visibility .9s ease}
+#astroOpening::before,#astroOpening::after{content:"";position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(55px);opacity:.2;pointer-events:none}
+#astroOpening::before{background:#4e8dff;left:-35vmax;top:-30vmax;animation:openingNebula 12s ease-in-out infinite alternate}
+#astroOpening::after{background:#9b62ff;right:-38vmax;bottom:-38vmax;animation:openingNebula 15s ease-in-out infinite alternate-reverse}
+#astroOpening.dismiss{opacity:0;visibility:hidden;pointer-events:none}
+.open-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 20%,#fff,transparent),radial-gradient(2px 2px at 78% 16%,#c9f7ff,transparent),radial-gradient(1px 1px at 34% 70%,#fff,transparent),radial-gradient(2px 2px at 88% 75%,#fff,transparent),radial-gradient(1px 1px at 58% 40%,#fff,transparent);background-size:290px 230px;animation:openingStars 24s linear infinite;opacity:.8}
+.open-orbit{position:absolute;width:min(72vw,560px);aspect-ratio:1;border:1px solid #b9d6ff35;border-radius:50%;animation:openingOrbit 30s linear infinite}
+.open-orbit:before,.open-orbit:after{content:"";position:absolute;border-radius:50%;width:18px;height:18px;top:12%;left:13%;background:radial-gradient(circle at 30% 30%,#fff,#56c9ff 45%,#2460b7);box-shadow:0 0 25px #55caff}
+.open-orbit:after{width:27px;height:27px;top:auto;left:auto;right:9%;bottom:20%;background:radial-gradient(circle at 30% 30%,#fff4c5,#dca66b 50%,#8056a0);box-shadow:0 0 22px #dca66b}
+.open-content{position:relative;z-index:2;text-align:center;padding:28px;max-width:680px;animation:openingRise 1.1s cubic-bezier(.2,.8,.2,1) both}
+.open-mascot{font-size:clamp(62px,10vw,100px);display:block;filter:drop-shadow(0 0 24px #79eaff66);animation:openingFloat 3.2s ease-in-out infinite}
+.open-kicker{color:#83eff5;font-size:11px;font-weight:900;letter-spacing:4px;text-transform:uppercase;margin:18px 0 8px}
+.open-title{font-size:clamp(42px,8vw,76px);line-height:1;margin:0;font-weight:1000;letter-spacing:2px;color:#fff;text-shadow:0 0 28px #65cfff55}
+.open-title span{color:#79e8f0}
+.open-subtitle{color:#d0dcff;font-size:clamp(14px,2vw,18px);margin:18px auto 28px;max-width:480px;line-height:1.7}
+#openStart{border:1px solid #b8fbff88;border-radius:999px;padding:14px 28px;background:linear-gradient(110deg,#69e7ed,#9ca9ff);color:#10183c;font-weight:1000;font-size:15px;box-shadow:0 0 28px #6de8f055,0 8px 30px #0005;transition:transform .2s,box-shadow .2s;animation:openingButton 2.4s ease-in-out infinite}
+#openStart:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 42px #6de8f088}
+.open-credit{margin-top:24px;color:#b8c8f3;font-size:12px;letter-spacing:.5px}
+.open-credit b{color:#fff}
+@keyframes openingNebula{to{transform:translate(9vw,7vh) scale(1.2)}}
+@keyframes openingStars{to{background-position:290px 230px}}
+@keyframes openingOrbit{to{transform:rotate(360deg)}}
+@keyframes openingRise{from{opacity:0;transform:translateY(28px) scale(.96);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes openingFloat{50%{transform:translateY(-13px) rotate(5deg)}}
+@keyframes openingButton{50%{box-shadow:0 0 40px #6de8f088,0 8px 30px #0005}}
+@media(prefers-reduced-motion:reduce){#astroOpening *,#astroOpening::before,#astroOpening::after{animation:none!important;transition:none!important}}
+</style>
+
+<div id="astroOpening" role="dialog" aria-label="Pembukaan AstroKids">
+  <div class="open-stars" aria-hidden="true"></div><div class="open-orbit" aria-hidden="true"></div>
+  <div class="open-content">
+    <span class="open-mascot" aria-hidden="true">👨‍🚀</span>
+    <div class="open-kicker">Misi penjelajahan dimulai</div>
+    <h1 class="open-title">ASTRO<span>KIDS</span></h1>
+    <p class="open-subtitle">Siap menjelajahi Matahari, planet, dan keajaiban tata surya? Ayo mulai petualangan belajarmu!</p>
+    <button id="openStart" type="button">🚀 Mulai Petualangan</button>
+    <div class="open-credit">Media pembelajaran oleh <b>Ahmad Bakeri</b></div>
+  </div>
+</div>
+
+  <div class="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home"><span class="brand-icon">🪐</span><span>ASTRO<span class="brand-accent">KIDS</span></span></a>
+    <div class="top-actions">
+      <span class="xp-pill">⭐ <b id="xpValue">0</b> XP</span>
+      <button class="icon-btn" id="soundBtn" title="Suara">🔊</button>
+      <button class="icon-btn" id="fullBtn" title="Layar penuh">⛶</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="side-label">RUANG BELAJAR</div>
+    <button class="nav-item active" data-page="home">🏠 <span>Beranda</span></button>
+    <button class="nav-item" data-page="intro">🪐 <span>Mengenal Tata Surya</span></button>
+    <button class="nav-item" data-page="sun">☀️ <span>Matahari</span></button>
+    <button class="nav-item" data-page="planets">🌍 <span>Delapan Planet</span></button>
+    <button class="nav-item" data-page="other">🌙 <span>Benda Langit Lainnya</span></button>
+    <div class="side-label">PETUALANGAN</div>
+    <button class="nav-item" data-page="simulation">🚀 <span>Simulasi</span></button>
+    <button class="nav-item" data-page="games">🎮 <span>Game Edukasi</span></button>
+    <button class="nav-item" data-page="quiz">📝 <span>Kuis Pintar</span></button>
+    <button class="nav-item" data-page="help">💡 <span>Petunjuk</span></button>
+    <div class="sidebar-bottom"><div class="mini-astronaut">👨‍🚀</div><b>Ahmad Bakeri</b><small>Pengembang AstroKids</small></div>
+  </aside>
+
+  <main class="main" id="main">
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">🚀 MISI BARU DIMULAI!</span>
+          <h1>Petualangan<br><span>Menjelajahi</span><br>Sistem Tata Surya</h1>
+          <p>Ayo mengenal Matahari, planet, dan benda langit! Siapkan dirimu menjadi penjelajah luar angkasa.</p>
+          <div class="hero-actions">
+            <button class="primary-btn" data-page="intro">Mulai Belajar <span>➜</span></button>
+            <button class="secondary-btn" data-page="help">❔ Petunjuk</button>
+          </div>
+          <div class="hero-note">✨ Belajar • Bermain • Temukan hal baru</div>
+        </div>
+        <div class="hero-art">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="sun-ball"></div><div class="planet-ball p-earth"></div><div class="planet-ball p-saturn"></div>
+          <div class="astronaut" title="Astro, teman penjelajahmu">👩‍🚀</div><div class="mascot-name">ASTRO <span>• teman misimu</span></div><span class="float-star s1">✦</span><span class="float-star s2">✧</span><span class="float-star s3">✦</span>
+          <div class="speech">Halo, Penjelajah Cilik!<br><small>Selamat menjelajah tata surya!</small></div>
+        </div>
+      </div>
+      <div class="welcome-row"><div><span class="eyebrow">DASHBOARD BELAJAR</span><h2>Halo, Penjelajah Cilik! 👋</h2><p>Pilih misi yang ingin kamu jelajahi hari ini.</p></div><div class="progress-card"><div class="progress-head"><b>Progress petualangan</b><span id="progressText">0%</span></div><div class="progress-track"><i id="progressBar"></i></div><small id="progressHint">Ayo mulai petualanganmu!</small></div></div>
+      <div class="menu-grid">
+        <button class="menu-card c1" data-page="intro"><span>🪐</span><b>Mengenal Tata Surya</b><small>Kenali rumah planet kita</small><i>Mulai ➜</i></button>
+        <button class="menu-card c2" data-page="sun"><span>☀️</span><b>Mengenal Matahari</b><small>Bintang pusat tata surya</small><i>Mulai ➜</i></button>
+        <button class="menu-card c3" data-page="planets"><span>🌍</span><b>Mengenal 8 Planet</b><small>Jelajahi satu per satu</small><i>Mulai ➜</i></button>
+        <button class="menu-card c4" data-page="other"><span>🌙</span><b>Benda Langit Lainnya</b><small>Temukan benda di angkasa</small><i>Mulai ➜</i></button>
+        <button class="menu-card c5" data-page="simulation"><span>🚀</span><b>Ayo Simulasi!</b><small>Lihat planet mengorbit</small><i>Mainkan ➜</i></button>
+        <button class="menu-card c6" data-page="games"><span>🎮</span><b>Game Edukasi</b><small>Uji pengetahuanmu</small><i>Mainkan ➜</i></button>
+        <button class="menu-card c7" data-page="quiz"><span>📝</span><b>Kuis Pintar</b><small>Raih nilai terbaik</small><i>Kerjakan ➜</i></button>
+        <button class="menu-card c8" data-page="help"><span>💡</span><b>Petunjuk Penggunaan</b><small>Cara menggunakan media</small><i>Lihat ➜</i></button>
+      </div>
+
+      <section class="adventure-panel" aria-label="Peta misi AstroKids">
+        <div class="adventure-head"><div><span class="eyebrow">PETA PETUALANGAN</span><h2>Jelajahi Tata Surya, Selesaikan Misi!</h2><p>Setiap misi membantumu memahami bagian penting dari tata surya.</p></div><div class="level-medal">🚀<b id="levelName">Penjelajah Pemula</b><small id="levelNext">0 / 100 XP menuju level berikutnya</small></div></div>
+        <div class="level-track"><i id="levelBar"></i></div>
+        <div class="mission-grid" id="missionGrid"></div>
+        <div class="achievement-row"><div><b>🏅 Koleksi lencana</b><small id="badgeSummary">Lencana akan terbuka saat kamu menyelesaikan tantangan.</small></div><div id="badgeShelf" class="badge-shelf"><span title="Mulai petualangan">🌟</span></div></div>
+        <div class="adventure-actions"><button class="secondary-btn" id="showBadges">Lihat lencana</button><button class="primary-btn" id="certificateBtn">🎓 Sertifikat petualang</button></div>
+      </section>
+      <div class="bottom-banner"><span>🏅</span><div><b>Kumpulkan bintang pengalaman!</b><small>Selesaikan materi, permainan, dan kuis untuk menambah XP-mu.</small></div></div>
+    </section>
+
+    <section class="page" id="page-intro">
+      <div class="page-heading"><span class="eyebrow">MISI 01 • KENALI LINGKUNGAN ANGKASA</span><h1>Apa Itu Tata Surya? 🪐</h1><p>Yuk, kenali keluarga besar benda langit tempat Bumi kita berada.</p></div>
+      <div class="content-two">
+        <div class="illustration-card solar-mini"><div class="mini-sun"></div><div class="mini-orbit o1"><i></i></div><div class="mini-orbit o2"><i></i></div><div class="mini-orbit o3"><i></i></div><div class="mini-orbit o4"><i></i></div><div class="mini-orbit o5"><i></i></div><div class="mini-orbit o6"><i></i></div><div class="mini-orbit o7"><i></i></div><div class="mini-orbit o8"><i></i></div><span class="art-caption">Keluarga Tata Surya</span></div>
+        <article class="lesson-card"><span class="tag">MATERI 1</span><h2>Pengertian Tata Surya</h2><p>Tata surya adalah kumpulan benda langit yang terdiri atas sebuah bintang yang disebut <b>Matahari</b> dan semua benda yang terikat oleh gaya gravitasi Matahari.</p><p>Matahari menjadi pusat tata surya. Planet dan benda langit lainnya bergerak mengelilingi Matahari pada lintasannya masing-masing.</p><div class="fact-box">💡 <b>Tahukah kamu?</b><br>Bumi adalah salah satu planet yang menjadi anggota tata surya. Di Bumi, kita tinggal dan menjalani kehidupan.</div></article>
+      </div>
+      <div class="lesson-card wide"><h2>Anggota Tata Surya</h2><p>Dalam PPT pembelajaran, susunan tata surya dikenalkan melalui beberapa benda langit berikut.</p><div class="object-chips"><span>☀️ Matahari</span><span>🪐 Planet</span><span>🌙 Satelit</span><span>☄️ Komet</span><span>🪨 Asteroid</span><span>🌠 Meteor</span><span>✨ Bintang</span><span>🌕 Bulan</span></div></div>
+      <div class="question-card"><b>🤔 Ayo berpikir!</b><p>Mengapa Matahari disebut sebagai pusat tata surya?</p><button class="reveal-btn" data-reveal="answerSun">Lihat petunjuk jawaban</button><p class="answer hidden" id="answerSun">Karena planet dan berbagai benda langit anggota tata surya bergerak mengelilingi Matahari akibat gaya gravitasi Matahari.</p></div>
+      <div class="page-actions"><button class="secondary-btn" data-page="home">← Beranda</button><button class="primary-btn" data-page="sun" data-complete="intro">Lanjut: Matahari ➜</button></div>
+    </section>
+
+    <section class="page" id="page-sun">
+      <div class="page-heading"><span class="eyebrow">MISI 02 • BINTANG PUSAT TATA SURYA</span><h1>Mengenal Matahari ☀️</h1><p>Sumber cahaya dan energi yang sangat penting bagi kehidupan di Bumi.</p></div>
+      <div class="content-two">
+        <div class="sun-showcase"><div class="sun-glow"><div class="sun-real"></div></div><span class="sun-label">MATAHARI</span><small>Bintang di pusat tata surya</small></div>
+        <article class="lesson-card"><span class="tag">KENALI MATAHARI</span><h2>Apa itu Matahari?</h2><p>Matahari merupakan pusat tata surya. Ukurannya paling besar dibandingkan dengan planet-planet yang mengelilinginya.</p><h3>Karakteristik Matahari</h3><ul class="pretty-list"><li>☀️ Merupakan sebuah bintang.</li><li>🔥 Memancarkan cahaya dan panas sendiri.</li><li>🧲 Memiliki gaya gravitasi yang menjaga anggota tata surya tetap berada pada orbitnya.</li><li>🌟 Terlihat sangat terang dari Bumi karena jaraknya paling dekat dibandingkan bintang lain.</li></ul></article>
+      </div>
+      <div class="lesson-card wide"><h2>Mengapa Matahari penting bagi kita?</h2><div class="benefit-grid"><div>🌱<b>Membantu tumbuhan</b><small>Energi cahaya Matahari membantu tumbuhan membuat makanan.</small></div><div>🌤️<b>Menghangatkan Bumi</b><small>Panas Matahari membantu menjaga suhu Bumi.</small></div><div>💡<b>Sumber cahaya</b><small>Menerangi Bumi pada siang hari.</small></div></div></div>
+      <div class="page-actions"><button class="secondary-btn" data-page="intro">← Sebelumnya</button><button class="primary-btn" data-page="planets" data-complete="sun">Lanjut: Delapan Planet ➜</button></div>
+    </section>
+
+    <section class="page" id="page-planets">
+      <div class="page-heading"><span class="eyebrow">MISI 03 • JELAJAHI KELUARGA PLANET</span><h1>Kenali 8 Planet 🌍</h1><p>Pilih planet untuk melihat posisi, ciri-ciri, dan fakta uniknya.</p></div>
+      <div id="planetGalleryView">
+        <div class="planet-gallery-intro"><span>✨</span><b>Pilih planet yang ingin kamu jelajahi!</b><small>Sentuh satu planet untuk masuk ke halaman khusus dan mengenalnya lebih dekat.</small></div>
+        <div class="planet-gallery" id="planetPicker" aria-label="Daftar delapan planet"></div>
+        <div class="fact-box">🧭 <b>Urutan planet dari Matahari:</b> Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, dan Neptunus.</div>
+      </div>
+      <article class="planet-detail planet-detail-hidden" id="planetDetail" aria-live="polite"></article>
+      <div class="page-actions"><button class="secondary-btn" data-page="sun">← Sebelumnya</button><button class="primary-btn" data-page="other" data-complete="planets">Lanjut: Benda Langit ➜</button></div>
+    </section>
+
+    <section class="page" id="page-other">
+      <div class="page-heading"><span class="eyebrow">MISI 04 • TEMAN-TEMAN DI ANGKASA</span><h1>Benda Langit Lainnya 🌙</h1><p>Tata surya tidak hanya terdiri atas Matahari dan planet. Ada banyak benda langit lainnya!</p></div>
+      <div class="object-grid" id="objectGrid"></div>
+      <div class="lesson-card wide"><h2>Kenali Bulan dan Bintang</h2><div class="content-two compact"><div class="moon-art">🌕<span>🌌</span></div><div><h3>Bulan</h3><p>Bulan adalah satelit alami Bumi. Bulan tidak menghasilkan cahaya sendiri, tetapi memantulkan cahaya Matahari.</p><h3>Bintang</h3><p>Bintang adalah bola gas panas raksasa yang dapat menghasilkan cahayanya sendiri. Matahari kita juga termasuk bintang.</p></div></div></div>
+      <div class="fact-box">📌 <b>Catatan istilah:</b> Meteoroid adalah pecahan batuan di ruang angkasa. Ketika masuk atmosfer dan tampak berpijar disebut meteor. Jika ada bagian yang sampai ke permukaan Bumi, disebut meteorit.</div>
+      <div class="page-actions"><button class="secondary-btn" data-page="planets">← Sebelumnya</button><button class="primary-btn" data-page="simulation" data-complete="other">Ayo Simulasi! ➜</button></div>
+    </section>
+
+    <section class="page" id="page-simulation">
+      <div class="page-heading"><span class="eyebrow">MISI 05 • LABORATORIUM ANGKASA</span><h1>Ayo Simulasi! 🚀</h1><p>Klik salah satu planet untuk mengenalnya lebih dekat!</p></div>
+      <div class="sim-panel"><div class="sim-toolbar"><div><b>🌌 Model Tata Surya</b><small>Model sederhana • tidak menunjukkan ukuran dan jarak sebenarnya</small></div><div class="sim-controls"><button class="control-btn" id="playSim">⏸ Berhenti</button><button class="control-btn" id="slower">− Perlambat</button><button class="control-btn" id="faster">+ Percepat</button></div></div><div class="solar-system" id="solarSystem"><div class="sim-sun"></div><div class="orbit-ring r1"><button class="orbit-planet mercury" data-planet="0" aria-label="Merkurius"></button></div><div class="orbit-ring r2"><button class="orbit-planet venus" data-planet="1" aria-label="Venus"></button></div><div class="orbit-ring r3"><button class="orbit-planet earth" data-planet="2" aria-label="Bumi"></button></div><div class="orbit-ring r4"><button class="orbit-planet mars" data-planet="3" aria-label="Mars"></button></div><div class="orbit-ring r5"><button class="orbit-planet jupiter" data-planet="4" aria-label="Jupiter"></button></div><div class="orbit-ring r6"><button class="orbit-planet saturn" data-planet="5" aria-label="Saturnus"></button></div><div class="orbit-ring r7"><button class="orbit-planet uranus" data-planet="6" aria-label="Uranus"></button></div><div class="orbit-ring r8"><button class="orbit-planet neptune" data-planet="7" aria-label="Neptunus"></button></div></div><div class="sim-info" id="simInfo">Pilih planet pada gambar untuk melihat informasi singkatnya.</div></div>
+      <div class="fact-box">🔎 <b>Ingat!</b> Jarak dan ukuran planet pada simulasi dibuat sederhana agar mudah dilihat. Dalam kenyataan, jarak dan ukuran planet sangat berbeda.</div>
+      <div class="page-actions"><button class="secondary-btn" data-page="other">← Sebelumnya</button><button class="primary-btn" data-page="games" data-complete="simulation">Lanjut Bermain ➜</button></div>
+    </section>
+
+    <section class="page" id="page-games">
+      <div class="page-heading"><span class="eyebrow">MISI 06 • WAKTUNYA BERMAIN</span><h1>Game Edukasi 🎮</h1><p>Jawab tantangan dan kumpulkan bintang pengalaman!</p></div>
+      <div class="game-tabs"><button class="tab-btn active" data-game="guess">🪐 Tebak Planet</button><button class="tab-btn" data-game="order">🔢 Urutkan Planet</button><button class="tab-btn" data-game="truefalse">⚡ Benar atau Salah</button></div>
+      <div class="game-box" id="gameBox"></div>
+      <div class="page-actions"><button class="secondary-btn" data-page="simulation">← Sebelumnya</button><button class="primary-btn" data-page="quiz" data-complete="games">Menuju Kuis ➜</button></div>
+    </section>
+
+    <section class="page" id="page-quiz">
+      <div class="page-heading"><span class="eyebrow">MISI 07 • TANTANGAN AKHIR</span><h1>Kuis Pintar 📝</h1><p>Jawab pertanyaan dengan teliti. Kamu pasti bisa!</p></div>
+      <div class="quiz-shell" id="quizShell"></div>
+      <div class="page-actions"><button class="secondary-btn" data-page="games">← Game</button><button class="secondary-btn" data-page="home">🏠 Beranda</button></div>
+    </section>
+
+    <section class="page" id="page-help">
+      <div class="page-heading"><span class="eyebrow">PUSAT BANTUAN</span><h1>Petunjuk Penggunaan 💡</h1><p>Ikuti langkah sederhana ini untuk menjelajahi media.</p></div>
+      <div class="help-grid"><article class="lesson-card"><span class="help-icon">👆</span><h3>1. Pilih menu</h3><p>Tekan kartu menu di beranda atau menu di sebelah kiri untuk membuka materi dan kegiatan.</p></article><article class="lesson-card"><span class="help-icon">📚</span><h3>2. Pelajari materi</h3><p>Baca penjelasan secara bertahap. Tekan tombol berikutnya untuk melanjutkan.</p></article><article class="lesson-card"><span class="help-icon">🪐</span><h3>3. Coba simulasi</h3><p>Tekan planet pada simulasi untuk membaca informasi tentang planet tersebut.</p></article><article class="lesson-card"><span class="help-icon">🎮</span><h3>4. Mainkan game</h3><p>Pilih jenis permainan, lalu ikuti instruksi yang muncul pada layar.</p></article><article class="lesson-card"><span class="help-icon">📝</span><h3>5. Kerjakan kuis</h3><p>Pilih satu jawaban untuk setiap soal. Nilai akan muncul setelah semua soal selesai.</p></article><article class="lesson-card"><span class="help-icon">⭐</span><h3>6. Kumpulkan XP</h3><p>Materi yang diselesaikan dan jawaban benar akan menambah pengalaman belajarmu.</p></article></div>
+      <div class="lesson-card wide"><h2>Tentang Media</h2><p>AstroKids adalah media pembelajaran digital berbasis website untuk membantu siswa kelas VI SD mempelajari Sistem Tata Surya melalui materi, simulasi, permainan, dan kuis interaktif.</p><p><b>Sumber materi utama:</b> PPT “Sistem Tata Surya By Smartedu” yang diberikan untuk pengembangan media.</p></div>
+      <div class="page-actions"><button class="secondary-btn" data-page="home">← Kembali ke Beranda</button></div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
+const planets=[
+{name:'Merkurius',order:1,css:'mercury',emoji:'⚫',position:'Planet pertama, paling dekat dengan Matahari.',desc:'Merkurius merupakan planet yang terletak paling dekat dengan Matahari. Permukaannya memiliki banyak kawah akibat benturan benda-benda langit.',fact:'Merkurius memiliki banyak kawah dan tidak memiliki satelit alami.',short:'Planet terkecil dan paling dekat dengan Matahari.'},
+{name:'Venus',order:2,css:'venus',emoji:'🟠',position:'Planet kedua dari Matahari.',desc:'Venus dikenal memiliki atmosfer yang sangat tebal. Venus merupakan planet terpanas di tata surya kita.',fact:'Venus menjadi planet terpanas meskipun bukan planet yang paling dekat dengan Matahari.',short:'Planet terpanas dengan atmosfer yang tebal.'},
+{name:'Bumi',order:3,css:'earth',emoji:'🌍',position:'Planet ketiga dari Matahari.',desc:'Bumi adalah planet berbatu dan merupakan planet terpadat. Bumi memiliki air dalam bentuk cair di permukaannya.',fact:'Bumi adalah tempat tinggal kita dan sejauh yang diketahui menjadi tempat yang mendukung kehidupan.',short:'Rumah kita yang memiliki air cair.'},
+{name:'Mars',order:4,css:'mars',emoji:'🔴',position:'Planet keempat dari Matahari.',desc:'Mars dijuluki Planet Merah. Mars memiliki atmosfer yang sangat tipis.',fact:'Warna kemerahan Mars berasal dari debu yang mengandung besi.',short:'Planet Merah dengan atmosfer tipis.'},
+{name:'Jupiter',order:5,css:'jupiter',emoji:'🟤',position:'Planet kelima dari Matahari.',desc:'Jupiter adalah planet terbesar di tata surya. Sebagai planet gas raksasa, Jupiter tidak memiliki permukaan padat seperti Bumi.',fact:'Jupiter adalah planet terbesar di tata surya.',short:'Planet terbesar di tata surya.'},
+{name:'Saturnus',order:6,css:'saturn',emoji:'🪐',position:'Planet keenam dari Matahari.',desc:'Saturnus merupakan planet terbesar kedua setelah Jupiter. Planet ini dihiasi cincin yang tersusun dari es dan batuan.',fact:'Cincin Saturnus membuat planet ini mudah dikenali.',short:'Planet bercincin yang sangat indah.'},
+{name:'Uranus',order:7,css:'uranus',emoji:'🩵',position:'Planet ketujuh dari Matahari.',desc:'Uranus dikenal sebagai salah satu planet yang sangat dingin. Sumbu rotasinya sangat miring sehingga tampak seperti berputar menyamping.',fact:'Uranus berputar dengan kemiringan yang sangat besar.',short:'Planet dingin yang berputar miring.'},
+{name:'Neptunus',order:8,css:'neptune',emoji:'🔵',position:'Planet kedelapan dan paling jauh dari Matahari.',desc:'Neptunus merupakan planet yang paling jauh dari Matahari. Suhunya sangat dingin.',fact:'Neptunus tampak berwarna biru dan memiliki angin yang sangat kencang.',short:'Planet terjauh dari Matahari.'}
+];
+const objects=[
+['🪨','Asteroid','Bongkahan batuan dan sisa logam dengan ukuran beragam. Asteroid merupakan sisa pembentukan tata surya pada masa lalu.'],
+['🛰️','Satelit','Benda langit yang bergerak mengitari sebuah planet. Satelit dibedakan menjadi satelit alami dan satelit buatan.'],
+['☄️','Komet','Benda langit yang mengelilingi Matahari dengan orbit berbentuk elips. Komet sering disebut bintang berekor.'],
+['✨','Meteoroid','Pecahan batuan atau logam kecil yang berada di ruang angkasa.'],
+['🌠','Meteor','Cahaya yang tampak ketika meteoroid memasuki atmosfer dan terbakar. Sering disebut bintang jatuh.'],
+['🪨','Meteorit','Sisa meteoroid yang berhasil mencapai permukaan Bumi.']
+];
+let xp=0,completed=new Set(),soundOn=true,simRunning=true,simSpeed=1,quizIndex=0,quizAnswers=[],gameMode='guess',guessIndex=0,tfIndex=0,orderChosen=[];
+function toast(msg){let t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function addXP(n,msg){xp+=n;$('#xpValue').textContent=xp;toast(msg||`Hebat! +${n} XP ⭐`)}
+function complete(id){if(id&&!completed.has(id)){completed.add(id);let pct=Math.round(completed.size/7*100);$('#progressText').textContent=pct+'%';$('#progressBar').style.width=pct+'%';$('#progressHint').textContent=pct===100?'Semua misi selesai. Luar biasa!':'Kamu sudah menyelesaikan '+completed.size+' dari 7 misi.';addXP(10,'Misi selesai! +10 XP ⭐')}}
+let pageBusy=false;
+function showPage(name){if(pageBusy)return;const current=$('.page.active');const target=$('#page-'+name);if(!target||current===target)return;pageBusy=true;current.classList.add('page-leave');setTimeout(()=>{current.classList.remove('active','page-leave');target.classList.add('active');$$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('#sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(name==='quiz'&&quizIndex===0&&quizAnswers.length===0)renderQuiz();if(name==='games')renderGame();setTimeout(()=>pageBusy=false,620)},180)}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b){if(b.dataset.complete)complete(b.dataset.complete);showPage(b.dataset.page)}let rev=e.target.closest('[data-reveal]');if(rev)$('#'+rev.dataset.reveal).classList.toggle('hidden')});
+$('#menuToggle').onclick=()=>$('#sidebar').classList.toggle('open');
+$('#fullBtn').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+$('#soundBtn').onclick=()=>{soundOn=!soundOn;$('#soundBtn').textContent=soundOn?'🔊':'🔇';toast(soundOn?'Suara dinyalakan':'Suara dimatikan')};
+function renderPlanets(){
+ const picker=$('#planetPicker');
+ picker.innerHTML=planets.map((p,i)=>`<button class="planet-choice" data-pick="${i}" aria-label="Jelajahi ${p.name}"><span class="planet-art ${p.css}" aria-hidden="true"></span><span class="planet-name">${p.name}</span></button>`).join('');
+ picker.onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;showPlanet(+b.dataset.pick)};
+}
+function showPlanet(i){
+ const p=planets[i],detail=$('#planetDetail'),gallery=$('#planetGalleryView');
+ gallery.classList.add('planet-view-leave');
+ setTimeout(()=>{
+   gallery.hidden=true;gallery.classList.remove('planet-view-leave');
+   detail.classList.remove('planet-detail-hidden','reveal-planet');
+   detail.innerHTML=`<div class="planet-detail-top"><button class="planet-back" id="closePlanetDetail" type="button">← Kembali ke galeri</button><span class="tag">PLANET KE-${p.order} DARI MATAHARI</span></div><div class="planet-detail-layout"><div class="planet-visual-stage"><div class="planet-large ${p.css}" role="img" aria-label="Ilustrasi planet ${p.name}"></div><div class="planet-orbit-decoration"></div><span class="planet-stage-caption">${p.name.toUpperCase()}</span></div><div class="planet-detail-copy"><span class="eyebrow">MISI PLANET ${String(p.order).padStart(2,'0')}</span><h2>${p.name}</h2><p class="planet-position">${p.position}</p><p>${p.desc}</p><div class="planet-info-grid"><div><small>URUTAN DARI MATAHARI</small><b>Ke-${p.order}</b></div><div><small>KELOMPOK PLANET</small><b>${p.order<=4?'Planet dalam':'Planet luar'}</b></div></div><div class="fact-box planet-fact">⭐ <b>Fakta unik:</b> ${p.fact}</div><div class="planet-detail-actions"><button class="secondary-btn" id="prevPlanet" ${i===0?'disabled':''}>← Planet sebelumnya</button><button class="primary-btn" id="nextPlanet" ${i===7?'disabled':''}>Planet berikutnya →</button></div></div></div>`;
+   void detail.offsetWidth;detail.classList.add('reveal-planet');window.scrollTo({top:0,behavior:'smooth'});
+   detail.querySelector('#closePlanetDetail').onclick=()=>{detail.classList.remove('reveal-planet');detail.classList.add('planet-detail-hidden');gallery.hidden=false;gallery.classList.add('planet-view-enter');setTimeout(()=>gallery.classList.remove('planet-view-enter'),500);window.scrollTo({top:0,behavior:'smooth'})};
+   detail.querySelector('#prevPlanet')?.addEventListener('click',()=>showPlanet(i-1));
+   detail.querySelector('#nextPlanet')?.addEventListener('click',()=>showPlanet(i+1));
+ },180);
+}
+function renderObjects(){$('#objectGrid').innerHTML=objects.map(o=>`<article class="object-card"><div class="obj-emoji">${o[0]}</div><h3>${o[1]}</h3><p>${o[2]}</p></article>`).join('')}
+$$('[data-planet]').forEach(b=>b.onclick=()=>{let p=planets[+b.dataset.planet];$('#simInfo').innerHTML=`<b>${p.emoji} ${p.name}</b> — ${p.position} ${p.short}`});
+$('#playSim').onclick=()=>{simRunning=!simRunning;$$('.orbit-ring').forEach(o=>o.style.animationPlayState=simRunning?'running':'paused');$('#playSim').textContent=simRunning?'⏸ Berhenti':'▶ Mulai'};
+function speed(mult){simSpeed=Math.max(.35,Math.min(2.8,simSpeed*mult));$$('.orbit-ring').forEach(o=>{let d=parseFloat(getComputedStyle(o).animationDuration)||18;o.style.animationDuration=(d/(simSpeed))+'s'});toast('Kecepatan simulasi: '+simSpeed.toFixed(1)+'x')}
+$('#faster').onclick=()=>speed(1.25);$('#slower').onclick=()=>speed(.8);
+const guessQuestions=[{i:0,a:'Merkurius'},{i:5,a:'Saturnus'},{i:2,a:'Bumi'},{i:4,a:'Jupiter'},{i:7,a:'Neptunus'},{i:3,a:'Mars'},{i:1,a:'Venus'},{i:6,a:'Uranus'}];
+function renderGame(){if(gameMode==='guess')renderGuess();if(gameMode==='order')renderOrder();if(gameMode==='truefalse')renderTF()}
+$$('.tab-btn').forEach(b=>b.onclick=()=>{$$('.tab-btn').forEach(x=>x.classList.toggle('active',x===b));gameMode=b.dataset.game;renderGame()});
+function renderGuess(){let q=guessQuestions[guessIndex%guessQuestions.length],p=planets[q.i],opts=[p.name,...planets.filter(x=>x.name!==p.name).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.name)].sort(()=>Math.random()-.5);$('#gameBox').innerHTML=`<div class="game-question"><span class="tag">TEBAK NAMA PLANET • ${guessIndex+1}</span><div class="guess-planet">${p.emoji}</div><h2>Planet apakah ini?</h2><div class="answer-options">${opts.map(o=>`<button data-guess="${o}">${o}</button>`).join('')}</div><div class="feedback" id="gameFeedback"></div><button class="primary-btn game-action" id="nextGuess" disabled>Soal Berikutnya ➜</button></div>`;$$('[data-guess]').forEach(b=>b.onclick=()=>{if($('#gameFeedback').textContent)return;let ok=b.dataset.guess===p.name;$('#gameFeedback').textContent=ok?'🎉 Benar! Kamu hebat!':'Belum tepat. Jawabannya '+p.name+'.';$('#gameFeedback').style.color=ok?'#9ff0c8':'#ffabc7';if(ok)addXP(5);$$('[data-guess]').forEach(x=>x.disabled=true);$('#nextGuess').disabled=false});$('#nextGuess').onclick=()=>{guessIndex++;renderGuess()}}
+let orderNames=planets.map(p=>p.name);
+function renderOrder(){if(!orderChosen.length)orderChosen=[...orderNames].sort(()=>Math.random()-.5);$('#gameBox').innerHTML=`<div class="game-question"><span class="tag">SUSUN URUTAN PLANET</span><h2>Urutkan planet dari yang paling dekat dengan Matahari.</h2><p style="color:var(--muted);font-size:12px">Seret planet ke kotak urutan. Di HP, kamu juga bisa mengetuk nama planet.</p><div class="order-list" id="orderChoices">${orderChosen.map((n,i)=>`<button class="order-item" draggable="true" data-order="${i}">${n}</button>`).join('')}</div><h3>Urutan pilihanmu:</h3><div class="order-list" id="orderAnswer" style="min-height:54px;border:1px dashed #8ea2df;border-radius:14px;padding:10px"><span style="color:#aab4df">Seret planet ke area ini atau ketuk nama planet di atas</span></div><div class="feedback" id="orderFeedback"></div><button class="secondary-btn" id="resetOrder">Ulangi</button> <button class="primary-btn" id="checkOrder">Periksa Jawaban</button></div>`;let chosen=[];const paint=()=>{$('#orderAnswer').innerHTML=chosen.length?chosen.map((n,i)=>`<button class="order-item" data-remove="${i}">${i+1}. ${n} ✕</button>`).join(''):'<span style="color:#aab4df">Seret planet ke area ini atau ketuk nama planet di atas</span>';$$('[data-remove]').forEach(x=>x.onclick=()=>{chosen.splice(+x.dataset.remove,1);refresh()})};const refresh=()=>{$$('[data-order]').forEach(b=>b.disabled=chosen.includes(b.textContent));paint()};const add=(name)=>{if(!chosen.includes(name)&&chosen.length<8){chosen.push(name);refresh()}};$$('[data-order]').forEach(b=>{b.onclick=()=>add(b.textContent);b.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',b.textContent)});});const drop=$('#orderAnswer');drop.addEventListener('dragover',e=>{e.preventDefault();drop.style.background='#63e5ef18'});drop.addEventListener('dragleave',()=>drop.style.background='');drop.addEventListener('drop',e=>{e.preventDefault();drop.style.background='';add(e.dataTransfer.getData('text/plain'))});$('#resetOrder').onclick=()=>{orderChosen=[];renderOrder()};$('#checkOrder').onclick=()=>{let ok=chosen.join('|')===orderNames.join('|');$('#orderFeedback').textContent=ok?'🏅 Sempurna! Urutan planetmu benar!':'Belum tepat. Coba lagi dan perhatikan urutan dari Matahari.';$('#orderFeedback').style.color=ok?'#9ff0c8':'#ffabc7';if(ok)addXP(15)}}
+const tf=[['Matahari adalah pusat tata surya.',true,'Planet-planet bergerak mengelilingi Matahari.'],['Venus adalah planet terdingin.',false,'Venus justru merupakan planet terpanas di tata surya.'],['Bumi adalah planet ketiga dari Matahari.',true,'Urutannya Merkurius, Venus, lalu Bumi.'],['Jupiter merupakan planet terbesar.',true,'Jupiter adalah planet terbesar di tata surya.'],['Komet sering disebut bintang berekor.',true,'Komet tampak memiliki ekor ketika mendekati Matahari.'],['Bulan menghasilkan cahaya sendiri.',false,'Bulan memantulkan cahaya dari Matahari.']];
+function renderTF(){let q=tf[tfIndex%tf.length];$('#gameBox').innerHTML=`<div class="game-question"><span class="tag">BENAR ATAU SALAH • ${tfIndex+1}</span><div class="tf-statement">“${q[0]}”</div><div class="answer-options"><button data-tf="true">✅ Benar</button><button data-tf="false">❌ Salah</button></div><div class="feedback" id="tfFeedback"></div><button class="primary-btn" id="nextTF" disabled>Berikutnya ➜</button></div>`;$$('[data-tf]').forEach(b=>b.onclick=()=>{if($('#tfFeedback').textContent)return;let ok=(b.dataset.tf==='true')===q[1];$('#tfFeedback').textContent=(ok?'🎉 Tepat! ':'Belum tepat. ')+q[2];$('#tfFeedback').style.color=ok?'#9ff0c8':'#ffabc7';if(ok)addXP(5);$$('[data-tf]').forEach(x=>x.disabled=true);$('#nextTF').disabled=false});$('#nextTF').onclick=()=>{tfIndex++;renderTF()}}
+const questions=[
+['Apa yang menjadi pusat tata surya?',['Bumi','Matahari','Bulan','Jupiter'],1,'Matahari menjadi pusat tata surya dan planet bergerak mengelilinginya.'],
+['Planet yang paling dekat dengan Matahari adalah ...',['Venus','Bumi','Merkurius','Mars'],2,'Merkurius merupakan planet pertama dari Matahari.'],
+['Planet yang dikenal sebagai Planet Merah adalah ...',['Mars','Venus','Saturnus','Uranus'],0,'Mars dijuluki Planet Merah.'],
+['Planet terbesar di tata surya adalah ...',['Bumi','Neptunus','Saturnus','Jupiter'],3,'Jupiter merupakan planet terbesar.'],
+['Planet yang memiliki cincin sangat jelas adalah ...',['Merkurius','Saturnus','Mars','Bumi'],1,'Saturnus dikenal dengan cincin yang tersusun dari es dan batuan.'],
+['Planet ketiga dari Matahari adalah ...',['Venus','Mars','Bumi','Jupiter'],2,'Urutan ketiga adalah Bumi.'],
+['Bulan merupakan ...',['Bintang','Satelit alami Bumi','Planet','Komet'],1,'Bulan adalah satelit alami Bumi.'],
+['Benda langit yang sering disebut bintang berekor adalah ...',['Asteroid','Meteor','Komet','Meteorit'],2,'Komet sering disebut bintang berekor.'],
+['Benda langit yang menghasilkan cahaya sendiri disebut ...',['Bintang','Planet','Satelit','Asteroid'],0,'Bintang dapat menghasilkan cahaya sendiri.'],
+['Planet terjauh dari Matahari adalah ...',['Uranus','Neptunus','Saturnus','Jupiter'],1,'Neptunus merupakan planet kedelapan dan terjauh dari Matahari.']
+];
+function renderQuiz(){let shell=$('#quizShell');if(quizIndex>=questions.length){let score=quizAnswers.filter((a,i)=>a===questions[i][2]).length,wrong=questions.length-score;let pct=Math.round(score/questions.length*100);shell.innerHTML=`<div class="quiz-result"><span class="tag">MISI KUIS SELESAI</span><h2>Petualangan hebat, Penjelajah Cilik! 🏆</h2><div class="score-circle">${pct}</div><h2>Nilaimu ${pct}</h2><p style="color:var(--muted)">Jawaban benar: <b>${score}</b> • Jawaban salah: <b>${wrong}</b></p><p>${pct>=80?'Luar biasa! Kamu sudah memahami tata surya dengan baik!':pct>=60?'Bagus! Terus belajar agar semakin hebat!':'Jangan menyerah. Baca kembali materi dan coba lagi, ya!'}</p><div class="review-list">${questions.map((q,i)=>`<div class="review-item"><b>${i+1}. ${q[0]}</b><br>${quizAnswers[i]===q[2]?'✅ Benar':'❌ Jawaban benar: '+q[1][q[2]]}<br><span style="color:#bfc8e8">${q[3]}</span></div>`).join('')}</div><button class="primary-btn" id="retryQuiz" style="margin-top:18px">🔁 Ulangi Kuis</button></div>`;$('#retryQuiz').onclick=()=>{quizIndex=0;quizAnswers=[];renderQuiz()};if(!completed.has('quiz')){completed.add('quiz');addXP(score*2+10,'Kuis selesai! XP bertambah ⭐')}return}
+let q=questions[quizIndex];shell.innerHTML=`<div class="quiz-top"><b>PERTANYAAN ${quizIndex+1} DARI ${questions.length}</b><span>${Math.round(quizIndex/questions.length*100)}%</span></div><div class="quiz-progress"><i style="width:${quizIndex/questions.length*100}%"></i></div><h2>${q[0]}</h2><div class="quiz-options">${q[1].map((o,i)=>`<button class="quiz-option" data-answer="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div><div class="quiz-feedback" id="quizFeedback">Pilih satu jawaban yang menurutmu paling tepat.</div><div style="display:flex;justify-content:flex-end;margin-top:15px"><button class="primary-btn" id="nextQuiz" disabled>${quizIndex===questions.length-1?'Lihat Hasil':'Soal Berikutnya ➜'}</button></div>`;
+$$('[data-answer]').forEach(b=>b.onclick=()=>{if($('#nextQuiz').disabled===false)return;let a=+b.dataset.answer;quizAnswers[quizIndex]=a;$$('[data-answer]').forEach(x=>{x.disabled=true;if(+x.dataset.answer===q[2])x.classList.add('correct')});if(a!==q[2])b.classList.add('wrong');$('#quizFeedback').textContent=(a===q[2]?'🎉 Benar! ':'Belum tepat. ')+q[3];$('#nextQuiz').disabled=false});$('#nextQuiz').onclick=()=>{quizIndex++;renderQuiz()}
+}
+renderPlanets();renderObjects();renderGame();renderQuiz();
+  </script>
+<style>
+/* Audio control stays in the top bar; no status label is shown. */
+#soundBtn{position:relative}
+#soundBtn[aria-pressed="false"]{opacity:.72}
+</style>
+<script>
+(()=>{
+  let enabled=true, ctx=null, master=null, musicNodes=[], musicTimer=null, lastTap=0, musicStarted=false;
+  const toggle=document.getElementById('soundBtn');
+  const getCtx=()=>{
+    if(!ctx){
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return null;
+      ctx=new AC();
+      master=ctx.createGain();
+      master.gain.value=.72;
+      master.connect(ctx.destination);
+    }
+    if(ctx.state==='suspended')ctx.resume();
+    return ctx;
+  };
+  function tone(freq,duration,wave='sine',volume=.018,delay=0){
+    if(!enabled)return;
+    const c=getCtx();if(!c)return;
+    const o=c.createOscillator(),g=c.createGain();
+    o.type=wave;o.frequency.setValueAtTime(freq,c.currentTime+delay);
+    g.gain.setValueAtTime(.0001,c.currentTime+delay);
+    g.gain.exponentialRampToValueAtTime(volume,c.currentTime+delay+.018);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+delay+duration);
+    o.connect(g);g.connect(master);o.start(c.currentTime+delay);o.stop(c.currentTime+delay+duration+.04);
+  }
+  // Original cinematic ambient bed: slow sustained chords, no siren sweep or frequency wobble.
+  const progression=[
+    [65.41,98.00,130.81,164.81],   // C
+    [58.27,87.31,116.54,146.83],   // Bb
+    [69.30,103.83,138.59,174.61],  // F
+    [51.91,77.78,103.83,130.81]    // G
+  ];
+  function chord(index){
+    const c=getCtx();if(!c||!enabled)return;
+    const now=c.currentTime;
+    const bus=c.createGain();bus.gain.setValueAtTime(.0001,now);
+    bus.gain.linearRampToValueAtTime(.13,now+2.8);
+    bus.gain.setValueAtTime(.13,now+6.0);
+    bus.gain.linearRampToValueAtTime(.0001,now+8.5);
+    const filter=c.createBiquadFilter();filter.type='lowpass';filter.frequency.value=720;filter.Q.value=.35;
+    filter.connect(bus);bus.connect(master);
+    progression[index%progression.length].forEach((f,i)=>{
+      const osc=c.createOscillator(),gain=c.createGain();
+      osc.type=i===0?'sine':'triangle';
+      osc.frequency.value=f;
+      gain.gain.value=[.42,.18,.11,.055][i];
+      osc.connect(gain);gain.connect(filter);
+      osc.start(now);osc.stop(now+8.7);
+      musicNodes.push(osc);
+    });
+    setTimeout(()=>{try{bus.disconnect();filter.disconnect()}catch(e){}},9000);
+  }
+  function startMusic(){
+    if(!enabled||musicStarted)return;
+    const c=getCtx();if(!c)return;
+    const begin=()=>{
+      if(!enabled||musicStarted)return;
+      musicStarted=true;
+      let step=0;
+      const play=()=>{
+        if(!enabled||!musicStarted)return;
+        chord(step++);
+        musicTimer=setTimeout(play,8200);
+      };
+      play();
+    };
+    if(c.state==='suspended')c.resume().then(begin).catch(()=>{});else begin();
+  }
+  function stopMusic(){
+    musicStarted=false;
+    if(musicTimer)clearTimeout(musicTimer);
+    musicTimer=null;
+    musicNodes.forEach(o=>{try{o.stop()}catch(e){}});
+    musicNodes=[];
+  }
+  function sound(kind){
+    if(!enabled)return;
+    if(kind==='tap')tone(660,.045,'sine',.012);
+    else if(kind==='success'){tone(523.25,.12,'sine',.024);tone(659.25,.13,'sine',.024,.11);tone(783.99,.18,'sine',.026,.23)}
+    else if(kind==='wrong'){tone(293.66,.12,'sine',.016);tone(246.94,.16,'sine',.014,.13)}
+    else if(kind==='open'){tone(440,.07,'sine',.014);tone(554.37,.09,'sine',.014,.08)}
+  }
+  function updateButton(){
+    if(!toggle)return;
+    toggle.textContent=enabled?'🔊':'🔇';
+    toggle.setAttribute('aria-pressed',String(enabled));
+    toggle.title=enabled?'Matikan musik dan efek suara':'Nyalakan musik dan efek suara';
+  }
+  if(toggle)toggle.addEventListener('click',()=>{
+    enabled=!enabled;
+    if(enabled){getCtx();startMusic();sound('open')}else stopMusic();
+    updateButton();
+  });
+  document.addEventListener('pointerdown',()=>{if(enabled){getCtx();startMusic()}},{once:true});
+  document.getElementById('openStart')?.addEventListener('click',()=>{if(enabled){getCtx();startMusic()}},{once:true});
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button,a,[role="button"]');
+    if(!b||b===toggle||b.disabled)return;
+    const now=Date.now();if(now-lastTap>55){sound('tap');lastTap=now}
+    const id=b.id||'',txt=(b.textContent||'').toLowerCase();
+    if(b.matches('[data-answer],[data-guess],[data-tf]')||id==='checkOrder'){
+      setTimeout(()=>{
+        const f=document.querySelector('#quizFeedback,#gameFeedback,#tfFeedback,#orderFeedback');
+        if(f&&f.textContent.trim()){
+          const t=f.textContent.toLowerCase();
+          sound(/benar|tepat|sempurna|hebat|🎉|🏅/.test(t)&&!/belum tepat/.test(t)?'success':'wrong');
+        }
+      },100);
+    }else if(/planet|materi|simulasi|permainan|kuis|beranda|kembali|berikutnya|mulai/.test(txt))sound('open');
+  },true);
+  updateButton();
+})();
+</script>
+
+<script id="astrokids-opening-script">
+(()=>{const cover=document.getElementById('astroOpening');const start=document.getElementById('openStart');if(!cover||!start)return;start.addEventListener('click',()=>{cover.classList.add('dismiss');setTimeout(()=>cover.remove(),950);});})();
+</script>
+
+<style id="astrokids-adventure-style">
+.adventure-panel{margin-top:20px;padding:22px;border:1px solid #8da4ff35;border-radius:22px;background:linear-gradient(125deg,#20275bdb,#111a43e8);box-shadow:0 15px 45px #0002}.adventure-head{display:flex;justify-content:space-between;gap:18px;align-items:center}.adventure-head h2{margin:7px 0;font-size:22px}.adventure-head p,.level-medal small,.achievement-row small{color:var(--muted);font-size:12px}.level-medal{min-width:180px;padding:13px;border:1px solid #ffd66b45;background:#ffd66b12;border-radius:16px;display:grid;text-align:center;gap:4px;font-size:25px}.level-medal b{font-size:12px;color:#ffe4a0}.level-track{height:9px;background:#ffffff17;border-radius:20px;overflow:hidden;margin:16px 0}.level-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#62dce9,#ffd66b);border-radius:20px;transition:width .5s}.mission-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.mission-card{padding:13px;border-radius:14px;background:#ffffff0b;border:1px solid var(--line);display:flex;gap:9px;align-items:center;text-align:left;min-height:70px}.mission-card.done{border-color:#75e6b080;background:#75e6b012}.mission-card .mission-icon{font-size:23px}.mission-card b{display:block;font-size:12px}.mission-card small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.mission-check{margin-left:auto;color:#8ff0c2;font-weight:900}.achievement-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:13px;border-radius:14px;background:#ffffff09}.achievement-row>div:first-child{display:grid;gap:4px}.badge-shelf{display:flex;gap:7px;flex-wrap:wrap}.badge-shelf span{font-size:22px;filter:drop-shadow(0 3px 7px #ffd66b55)}.adventure-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:14px}.badge-modal{position:fixed;inset:0;background:#05091bdc;z-index:100;display:grid;place-items:center;padding:18px}.badge-modal-card{max-width:520px;width:100%;background:#18204d;border:1px solid #8ea5ff66;border-radius:22px;padding:24px;box-shadow:0 25px 90px #0009}.badge-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}.badge-item{padding:13px;border-radius:13px;background:#ffffff0b;border:1px solid var(--line);display:flex;gap:10px;align-items:center}.badge-item span{font-size:25px}.badge-item small{display:block;color:var(--muted);font-size:10px}.badge-item.locked{opacity:.42;filter:grayscale(1)}.certificate-paper{background:#f8f4e8;color:#1a244b;border:8px double #c7a75a;padding:30px;text-align:center;border-radius:8px}.certificate-paper h2{font-family:Georgia,serif;font-size:30px;color:#23315e}.certificate-paper .cert-name{font-size:25px;font-weight:900;border-bottom:1px solid #b79b57;padding:10px}.certificate-paper p{color:#303b5e}.certificate-paper .cert-seal{font-size:42px}.print-only{display:none}
+@media(max-width:900px){.mission-grid{grid-template-columns:repeat(2,1fr)}.adventure-head{align-items:flex-start;flex-direction:column}.level-medal{width:100%}}
+@media(max-width:480px){.adventure-panel{padding:15px}.mission-grid{grid-template-columns:1fr 1fr}.mission-card{padding:10px;gap:6px}.mission-card b{font-size:11px}.achievement-row{align-items:flex-start;flex-direction:column}.adventure-actions{flex-direction:column}.adventure-actions button{width:100%}.badge-list{grid-template-columns:1fr}}
+@media print{body *{visibility:hidden!important}.badge-modal,.badge-modal *{visibility:visible!important}.badge-modal{position:absolute;inset:0;background:white!important}.badge-modal-card{max-width:none;border:0;background:white;box-shadow:none}.modal-close,.modal-actions{display:none!important}.certificate-paper{display:block!important}.print-only{display:block}}
+</style>
+
+<script id="astrokids-adventure-system">
+(()=>{
+ const $=s=>document.querySelector(s); const missions=[
+  ['intro','🪐','Kenali tata surya','Pelajari pengertian dan anggotanya'],['sun','☀️','Misi Matahari','Kenali bintang pusat tata surya'],['planets','🌍','Jelajahi delapan planet','Buka dan pelajari setiap planet'],['other','☄️','Benda langit lainnya','Kenali komet, asteroid, meteor, dan lainnya'],['simulation','🚀','Laboratorium orbit','Amati gerak planet dalam simulasi'],['games','🎮','Tantangan permainan','Selesaikan satu permainan edukasi'],['quiz','📝','Kuis pengetahuan','Selesaikan kuis tata surya']
+ ];
+ const levels=[['Penjelajah Pemula',0],['Penjelajah Antariksa',100],['Penjelajah Bintang',250],['Penjelajah Galaksi',450],['Master Tata Surya',700],['Ahli Astronomi Cilik',1000]];
+ const badges=[['🌟','Langkah Pertama','Selesaikan satu misi',s=>s.done.length>=1],['☀️','Sahabat Matahari','Selesaikan materi Matahari',s=>s.done.includes('sun')],['🪐','Kolektor Planet','Kunjungi seluruh delapan planet',s=>s.visited.length>=8],['🚀','Pilot Orbit','Selesaikan simulasi',s=>s.done.includes('simulation')],['🎮','Jago Bermain','Selesaikan permainan',s=>s.done.includes('games')],['🧠','Pemikir Cilik','Selesaikan kuis',s=>s.done.includes('quiz')],['🏆','Penjelajah Hebat','Selesaikan seluruh tujuh misi',s=>s.done.length>=7]];
+ let state={xp:0,done:[],visited:[],badges:[]};
+ try{const saved=JSON.parse(localStorage.getItem('astrokids-progress-v2')||'null');if(saved)state={...state,...saved}}catch(e){}
+ const persist=()=>{try{localStorage.setItem('astrokids-progress-v2',JSON.stringify(state))}catch(e){}};
+ const levelFor=x=>{let i=0;for(let j=0;j<levels.length;j++)if(x>=levels[j][1])i=j;return i};
+ function refresh(){const li=levelFor(state.xp),base=levels[li][1],next=levels[li+1]?.[1],pct=next?Math.min(100,(state.xp-base)/(next-base)*100):100;
+  const xpEl=$('#xpValue');if(xpEl)xpEl.textContent=state.xp;
+  if($('#levelName'))$('#levelName').textContent=levels[li][0];if($('#levelNext'))$('#levelNext').textContent=next?`${state.xp} XP • ${next-state.xp} XP menuju level berikutnya`:`${state.xp} XP • Level tertinggi saat ini`;
+  if($('#levelBar'))$('#levelBar').style.width=pct+'%';
+  if($('#missionGrid'))$('#missionGrid').innerHTML=missions.map(m=>`<button class="mission-card ${state.done.includes(m[0])?'done':''}" data-mission="${m[0]}"><span class="mission-icon">${m[1]}</span><span><b>${m[2]}</b><small>${m[3]}</small></span><span class="mission-check">${state.done.includes(m[0])?'✓':'○'}</span></button>`).join('');
+  if($('#badgeShelf'))$('#badgeShelf').innerHTML=badges.filter(b=>state.badges.includes(b[1])).map(b=>`<span title="${b[1]}">${b[0]}</span>`).join('')||'<span>🔒</span>';
+  if($('#badgeSummary'))$('#badgeSummary').textContent=`${state.badges.length} dari ${badges.length} lencana terbuka.`;
+ }
+ function awardBadges(){badges.forEach(b=>{if(b[3](state)&&!state.badges.includes(b[1])){state.badges.push(b[1]);setTimeout(()=>{if(typeof toast==='function')toast(`Lencana baru: ${b[0]} ${b[1]}!`)},250)}})}
+ window.addXP=function(n,msg){state.xp+=Math.max(0,Number(n)||0);xp=state.xp;awardBadges();persist();refresh();if(typeof toast==='function')toast(msg||`Hebat! +${n} XP ⭐`)};
+ window.complete=function(id){if(id&&!state.done.includes(id)){state.done.push(id);completed.add(id);const pct=Math.round(state.done.length/7*100);if($('#progressText'))$('#progressText').textContent=pct+'%';if($('#progressBar'))$('#progressBar').style.width=pct+'%';if($('#progressHint'))$('#progressHint').textContent=state.done.length===7?'Semua misi selesai. Luar biasa!':`Kamu sudah menyelesaikan ${state.done.length} dari 7 misi.`;window.addXP(10,'Misi selesai! +10 XP ⭐')}refresh()};
+ // Restore data before learners continue; progress is stored only in this browser/device.
+ xp=state.xp;state.done.forEach(x=>completed.add(x));refresh();
+ document.addEventListener('click',e=>{const m=e.target.closest('[data-mission]');if(m){const id=m.dataset.mission;if(typeof showPage==='function')showPage(id)}});
+ // Visiting each planet once gives a small learning reward; merely reopening it does not farm XP.
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;const i=+b.dataset.pick;const p=window.planets?.[i];const name=p?.name||['Merkurius','Venus','Bumi','Mars','Jupiter','Saturnus','Uranus','Neptunus'][i];if(name&&!state.visited.includes(name)){state.visited.push(name);window.addXP(5,`Planet ${name} dipelajari! +5 XP`);awardBadges();persist()} });
+ function openModal(content){let old=$('#astroModal');if(old)old.remove();const wrap=document.createElement('div');wrap.className='badge-modal';wrap.id='astroModal';wrap.innerHTML=`<div class="badge-modal-card"><div class="modal-close" style="display:flex;justify-content:flex-end"><button class="secondary-btn" id="closeAstroModal">✕ Tutup</button></div>${content}</div>`;document.body.append(wrap);$('#closeAstroModal').onclick=()=>wrap.remove();wrap.addEventListener('click',e=>{if(e.target===wrap)wrap.remove()})}
+ $('#showBadges')?.addEventListener('click',()=>openModal(`<h2>🏅 Lencana Penjelajah</h2><p style="color:var(--muted)">Lencana terbuka ketika kamu menyelesaikan aktivitas belajar.</p><div class="badge-list">${badges.map(b=>`<div class="badge-item ${state.badges.includes(b[1])?'':'locked'}"><span>${b[0]}</span><div><b>${b[1]}</b><small>${b[2]}</small></div></div>`).join('')}</div>`));
+ $('#certificateBtn')?.addEventListener('click',()=>{if(state.done.length<7){openModal(`<h2>🎓 Sertifikat Penjelajah</h2><p>Selesaikan seluruh tujuh misi terlebih dahulu untuk membuka sertifikat.</p><p><b>Progres: ${state.done.length}/7 misi</b></p><button class="primary-btn" id="goMissions">Lanjutkan misi</button>`);$('#goMissions').onclick=()=>{ $('#astroModal').remove();showPage('intro')};return}openModal(`<div class="certificate-paper"><div class="cert-seal">🏅🚀</div><span>ASTROKIDS • SERTIFIKAT PETUALANGAN</span><h2>Sertifikat Penjelajah Tata Surya</h2><p>Diberikan kepada</p><div class="cert-name">Penjelajah Cilik</div><p>Telah menyelesaikan tujuh misi pembelajaran Sistem Tata Surya.</p><h3>⭐ ${state.xp} XP • ${levels[levelFor(state.xp)][0]}</h3><p>Media pembelajaran AstroKids<br>Pengembang: Ahmad Bakeri</p></div><div class="modal-actions" style="display:flex;justify-content:center;margin-top:15px"><button class="primary-btn" id="printCertificate">🖨️ Cetak / Simpan PDF</button></div>`);$('#printCertificate').onclick=()=>window.print()});
+ // Mark completed pages from the existing navigation and action buttons.
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-complete]');if(b)setTimeout(()=>window.complete(b.dataset.complete),0)});
+ refresh();
+})();
+</script>
+
+</body>
+</html>
